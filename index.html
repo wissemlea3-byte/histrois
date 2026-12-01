@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>العلاقة التاريخية للدولة العثمانية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#bde6ff;--card:#fff;--ink:#111;--mut:#555;--pink:#a8216b;--or:#ff6a00;--ok:#d9f5df;--okb:#2e9e4f;--no:#fde0e0;--nob:#d33;--line:#222;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e2433;--card:#17212b;--ink:#eee;--mut:#aab;--pink:#ff7ac0;--ok:#173a22;--no:#401a1a;--line:#ccc}}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.9}
+.page{max-width:860px;margin:12px auto;padding:14px;background:var(--card);border:2px dashed var(--line);border-radius:28px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.logo{background:var(--or);color:#000;border-radius:16px;padding:6px 12px;text-align:center;font:900 20px/1 Arial,sans-serif;flex:none}
+.logo small{display:block;color:#fff;border-top:3px solid #fff;margin-top:4px;padding-top:3px;font-size:14px}
+h1{flex:1;margin:0;text-align:center;font-size:clamp(18px,4.5vw,30px);border:1px dashed var(--line);border-radius:40px;padding:6px 10px}
+#copy{flex:none;border:1px dashed var(--line);background:none;color:var(--ink);border-radius:14px;padding:6px 10px;font:700 14px Cairo,sans-serif;cursor:pointer}
+.box{border:1px dashed var(--line);border-radius:18px;padding:14px;margin:14px 0}
+.box h2{margin:0 0 6px;color:var(--pink);font-size:19px}
+.box p{margin:6px 0}
+.ill{display:flex;gap:10px;justify-content:center;font-size:34px;background:rgba(127,127,127,.12);border-radius:14px;padding:6px;margin:8px 0}
+.tl{display:flex;justify-content:space-between;text-align:center;font-size:13px;border-top:3px solid var(--or);margin:12px 4px 4px;padding-top:6px}
+.tl b{display:block;color:var(--pink)}
+ul{margin:4px 0;padding-inline-start:22px}
+.q{background:rgba(127,127,127,.1);border-radius:14px;padding:10px;margin-top:10px}
+.q p{font-weight:700;margin:0 0 6px}
+.q button{display:block;width:100%;text-align:right;margin:5px 0;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:400 16px Cairo,sans-serif;cursor:pointer}
+.q button.ok{background:var(--ok);border-color:var(--okb)}.q button.no{background:var(--no);border-color:var(--nob)}
+.q button:disabled{cursor:default}
+.fb{font-size:14px;color:var(--mut);min-height:1em}
+#bar{position:sticky;top:env(safe-area-inset-top,0px);height:8px;background:rgba(127,127,127,.25);border-radius:8px;overflow:hidden;z-index:5}
+#bar i{display:block;height:100%;width:0;background:var(--or);transition:width .3s}
+#res{display:none;text-align:center}
+#res h2{font-size:26px;color:var(--ink)}
+.rv{display:flex;justify-content:space-between;align-items:center;border:1px dashed var(--line);border-radius:12px;padding:6px 12px;margin:6px 0;text-align:right}
+.rv a{color:var(--pink);font-weight:700;cursor:pointer}
+#quiz,#bar{display:none}body.q #quiz,body.q #bar{display:block}body.q #lesson,body.q #lnav,body.q #copy{display:none}
+#quiz h3{margin:14px 0 0;font-size:16px;color:var(--pink)}
+@media print{@page{size:A4;margin:12mm}body{background:#fff;color:#000}.page{border:2px dashed #222;border-radius:24px;margin:0;max-width:none}#copy,#bar,#quiz,#res{display:none!important}.box{break-inside:avoid}.ill{background:none}}
+.big{border:0;background:var(--or);color:#fff;border-radius:14px;padding:8px 22px;font:700 16px Cairo,sans-serif;cursor:pointer;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="page">
+ <div class="top">
+  <div class="logo">BBC<small>School</small></div>
+  <h1>العلاقة التاريخية للدولة العثمانية</h1>
+  <button id="copy" title="طباعة الدرس" aria-label="طباعة الدرس">🖨️ طباعة</button>
+ </div>
+ <div id="bar"><i></i></div>
+ <div id="lesson"></div>
+ <div style="text-align:center" id="lnav"><button class="big" onclick="show(1)">📝 ابدأ الأسئلة ◀</button></div>
+ <div class="box" id="quiz"><button class="big" style="float:left;margin:0" onclick="show(0)">▶ العودة للدرس</button><h2>📝 اختبر نفسك</h2><p>أجب عن الأسئلة، وفي النهاية ستعرف الأجزاء التي تحتاج إلى مراجعتها.</p></div>
+ <div class="box" id="res"></div>
+</div>
+<script>
+var S=[
+{t:"1- علاقة الدولة العثمانية مع الدول العربية",ic:"🕌🤝🌍",p:[
+"كانت علاقة العثمانيين بالدول العربية علاقة ودِّيَّة مبنية على التعاون والتحالف قبل وبعد انضمامهم للخلافة العثمانية.",
+"وساهمت الدول العربية، خاصَّة مصر والجزائر، في صد العدوان الأوروبي على الدولة العثمانية، معركة نافارين سنة 1827م.",
+"كما ساهمت الدولة العثمانية في تحرير سواحل تونس وليبيا والجزائر من الاحتلال الإسباني.",
+"لكن أثناء ضعف الدولة العثمانية ظهرت حركات انفصالية تدعو إلى الانفصال عن العثمانيين، كمصر والحجاز."]},
+{t:"2- علاقة الدولة العثمانية مع الدول الأوروبية — أ- مرحلة القوَّة",ic:"⚔️🏰⛵",p:[
+"الدولة العثمانية خلال القرنين 15 و18:",
+"تميَّزت العلاقة العثمانية مع كلٍّ من النمسا وروسيا والإمارات الإيطالية والبرتغال وإسبانيا بالعداء الشديد والمواجهات العسكرية.",
+"ومن أسباب ذلك: • السيطرة على منطقة البلقان. • السيطرة على الممرَّات البحرية والبحار. • محاصرة فيينا. • تحرير السواحل المغاربية من التحرُّشات الإسبانية والبرتغالية.",
+"أمَّا العلاقات مع بريطانيا وفرنسا فكانت ودِّيَّة، وتبادل الامتيازات."]},
+{t:"ب- مرحلة الضعف في الدولة العثمانية",ic:"📉🩺🗺️",p:[
+"بعد ضعف الدولة العثمانية، وصفها الأوروبيون بالرجل المريض، وبدأت مرحلة تقسيم ممتلكاتها بموجب مؤتمر برلين 1878م، حتى انحصرت الدولة العثمانية فيما يُعرف اليوم بتركيا."]},
+{t:"ج- نهاية الخلافة العثمانية",ic:"🏁📜",tl:1,p:[
+"انتهت الدولة في عهد عبد المجيد الثاني سنة 1924م، بعد إعلان نهاية الخلافة على يد مصطفى كمال أتاتورك."]},
+{t:"شرح المصطلحات",ic:"📖🔎",p:[
+"1- البلقان: إقليم جغرافي جنوب شرق أوروبا يضم دولًا مثل ألبانيا والبوسنة واليونان وكوسوفو، وكان محلَّ صراع القوى الكبرى.",
+"2- رجل أوروبا المريض: لقب أُطلقه الأوروبيون على الدولة العثمانية في فترة ضعفها.",
+"3- الامتيازات: مجموعة من التسهيلات منحتها الدولة العثمانية لفرنسا وبريطانيا، مثل صيد المرجان."]},
+{t:"إدماج جزئي: العوامل المتحكِّمة في طبيعة العلاقات الخارجية للدولة العثمانية",ic:"✝️☪️ 🧭 💰 🪖",p:[
+"أ- العامل الديني: الصراع بين الشرق الإسلامي والغرب المسيحي، وحماية المسلمين والمقدَّسات الدينية.",
+"ب- العامل الجغرافي: السيطرة على الممرَّات البحرية والبحار.",
+"ج- العامل الاقتصادي: الصراع على الطرق التجارية.",
+"د- العامل العسكري: القوَّة العسكرية.",
+"هـ- عامل القوَّة والضعف."]}
+];
+var Q=[
+{s:0,q:"كيف كانت علاقة العثمانيين بالدول العربية؟",o:["ودِّيَّة قائمة على التعاون والتحالف","عداء شديد ومواجهات","لا علاقة بينهما"],a:0},
+{s:0,q:"أي دولتين عربيتين ساهمتا في صد العدوان الأوروبي (نافارين 1827م)؟",o:["تونس وليبيا","مصر والجزائر","الحجاز والمغرب"],a:1},
+{s:1,q:"مع أي دولتين كانت العلاقة ودِّيَّة وتبادل للامتيازات؟",o:["النمسا وروسيا","إسبانيا والبرتغال","بريطانيا وفرنسا"],a:2},
+{s:1,q:"أي مما يلي من أسباب العداء مع أوروبا في مرحلة القوة؟",o:["محاصرة فيينا","عقد الامتيازات","مؤتمر برلين"],a:0},
+{s:2,q:"ماذا وصف الأوروبيون الدولة العثمانية في مرحلة ضعفها؟",o:["رجل أوروبا القوي","الرجل المريض","حارس البلقان"],a:1},
+{s:2,q:"بموجب أي مؤتمر بدأ تقسيم ممتلكات الدولة العثمانية؟",o:["مؤتمر برلين 1878م","معركة نافارين 1827م","مؤتمر فيينا 1924م"],a:0},
+{s:3,q:"في أي سنة انتهت الخلافة العثمانية؟",o:["1878م","1827م","1924م"],a:2},
+{s:3,q:"من أعلن نهاية الخلافة؟",o:["عبد المجيد الثاني","مصطفى كمال أتاتورك","محمد علي"],a:1},
+{s:4,q:"ما المقصود بـ «الامتيازات»؟",o:["إقليم جنوب شرق أوروبا","لقب أطلقه الأوروبيون","تسهيلات منحتها الدولة العثمانية لفرنسا وبريطانيا"],a:2},
+{s:5,q:"الصراع على الطرق التجارية هو العامل:",o:["الديني","الاقتصادي","العسكري"],a:1},
+{s:5,q:"الصراع بين الشرق الإسلامي والغرب المسيحي هو العامل:",o:["الجغرافي","الاقتصادي","الديني"],a:2},
+{s:5,q:"السيطرة على الممرات البحرية والبحار هي العامل:",o:["العسكري","الجغرافي","الديني"],a:1},
+{s:0,q:"ماذا ظهر في بعض الدول العربية أثناء ضعف الدولة العثمانية؟",o:["حركات انفصالية كمصر والحجاز","تحالف جديد مع إسبانيا","وحدة مع أوروبا"],a:0},
+{s:0,q:"ساهمت الدولة العثمانية في تحرير سواحل:",o:["فرنسا وبريطانيا","تونس وليبيا والجزائر","النمسا وروسيا"],a:1},
+{s:1,q:"خلال أي قرنين كانت الدولة العثمانية في مرحلة القوة؟",o:["القرنين 19 و20","القرنين 10 و12","القرنين 15 و18"],a:2},
+{s:4,q:"البلقان هو:",o:["إقليم جغرافي جنوب شرق أوروبا","مؤتمر عُقد في برلين","لقب للدولة العثمانية"],a:0}
+];
+Q.sort(function(a,b){return a.s-b.s});var done=0,score=0,wrong={},L=document.getElementById("lesson");
+S.forEach(function(s,i){
+ var d=document.createElement("div");d.className="box";d.id="s"+i;
+ var h="<h2>"+s.t+"</h2><div class='ill'>"+s.ic+"</div>";
+ if(s.tl)h+="<div class='tl'><span><b>1878م</b>مؤتمر برلين</span><span><b>1924م</b>نهاية الخلافة</span><span><b>اليوم</b>تركيا</span></div>";
+ s.p.forEach(function(x){h+="<p class='txt'>"+x+"</p>"});
+ d.innerHTML=h;L.appendChild(d);
+});
+Q.forEach(function(q,n){
+ var c=document.createElement("div");c.className="q";
+ var h="<p>❓ "+q.q+"</p>";
+ q.o.forEach(function(o,k){h+="<button data-k='"+k+"'>"+o+"</button>"});
+ h+="<div class='fb'></div>";c.innerHTML=h;
+ c.querySelectorAll("button").forEach(function(b){b.onclick=function(){
+  var k=+b.dataset.k,bs=c.querySelectorAll("button");
+  bs.forEach(function(x){x.disabled=true});
+  bs[q.a].className="ok";
+  if(k==q.a){score++;c.querySelector(".fb").textContent="أحسنت! ✅"}
+  else{b.className="no";wrong[q.s]=(wrong[q.s]||0)+1;c.querySelector(".fb").textContent="إجابة غير صحيحة ❌ — الصحيح: "+q.o[q.a]}
+  done++;document.querySelector("#bar i").style.width=(done/Q.length*100)+"%";
+  if(done==Q.length)setTimeout(result,500);
+ }});
+ var Z=document.getElementById("quiz");if(n==0||Q[n-1].s!=q.s){var hh=document.createElement("h3");hh.textContent=S[q.s].t;Z.appendChild(hh)}Z.appendChild(c);
+});
+function result(){
+ var r=document.getElementById("res"),h="<h2>نتيجتك: "+score+" / "+Q.length+(score==Q.length?" 🏆":score>=Q.length/2?" 👍":" 💪")+"</h2>";
+ var any=Object.keys(wrong).length>0;if(any)h+="<p><b>📚 ما عليك مراجعته:</b></p>";
+ S.forEach(function(s,i){if(wrong[i]){any=true;h+="<div class='rv'><span>📚 راجع: "+s.t+"</span><a onclick=\"go('s"+i+"')\">افتح الجزء</a></div>"}});
+ if(!any)h+="<p>ممتاز! لا حاجة لمراجعة أي جزء من الدرس.</p>";
+ h+="<button class='big' onclick='location.reload()'>🔄 إعادة الاختبار</button>";
+ r.innerHTML=h;r.style.display="block";r.scrollIntoView({behavior:"smooth"});
+}
+function show(n){document.body.className=n?"q":"";window.scrollTo(0,0)}function go(id){show(0);setTimeout(function(){document.getElementById(id).scrollIntoView({behavior:"smooth"})},50)}
+document.getElementById("copy").onclick=function(){window.print()};
+</script>
+</body>
+</html>
